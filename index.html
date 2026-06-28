@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolphin Web - GameCube Emulator Prototype</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Load Three.js for the emulation canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <img src="assets/logo.png" alt="Dolphin Logo" class="logo-img">
+                <h1 class="logo-text">DOLPHIN<span>WEB</span></h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="nav-library" onclick="switchTab('library')">
+                    <span class="icon">🎮</span>
+                    Library
+                </a>
+                <a href="#" class="nav-item" id="nav-config" onclick="switchTab('config')">
+                    <span class="icon">⚙️</span>
+                    Config
+                </a>
+                <a href="#" class="nav-item" id="nav-graphics" onclick="switchTab('graphics')">
+                    <span class="icon">📺</span>
+                    Graphics
+                </a>
+                <a href="#" class="nav-item" id="nav-controllers" onclick="switchTab('controllers')">
+                    <span class="icon">🕹️</span>
+                    Controllers
+                </a>
+            </nav>
+            <div class="system-status">
+                <div class="status-indicator active"></div>
+                <span>C# Core Ready</span>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search games...">
+                </div>
+                <div class="user-profile">
+                    <div class="avatar"></div>
+                </div>
+            </header>
+
+            <!-- Game Library View -->
+            <section class="view-section active" id="view-library">
+                <div class="section-header">
+                    <h2>Recent Games</h2>
+                    <div class="view-options">
+                        <button class="btn-icon">⊞</button>
+                        <button class="btn-icon">≡</button>
+                    </div>
+                </div>
+
+                <div class="game-grid">
+                    <!-- Add Game Card -->
+                    <div class="game-card add-game-card" onclick="triggerAddGame()">
+                        <div class="game-cover empty-cover add-cover">
+                            <span>+</span>
+                        </div>
+                        <div class="game-info">
+                            <h3>Add New Game</h3>
+                            <p>Import ISO/GCM</p>
+                        </div>
+                    </div>
+
+                    <!-- Game Card -->
+                    <div class="game-card" onclick="launchGame('Zelda: Twilight Prototype', 'assets/game1.png')">
+                        <div class="game-cover">
+                            <img src="assets/game1.png" alt="Game Cover">
+                            <div class="play-overlay">
+                                <button class="play-btn">▶</button>
+                            </div>
+                        </div>
+                        <div class="game-info">
+                            <h3>Hero's Journey GC</h3>
+                            <p>Nintendo GameCube • 1.4 GB</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Add some dummy cards -->
+                    <div class="game-card" onclick="launchGame('Super Smash Prototype', '')">
+                        <div class="game-cover empty-cover">
+                            <span>SSM</span>
+                            <div class="play-overlay">
+                                <button class="play-btn">▶</button>
+                            </div>
+                        </div>
+                        <div class="game-info">
+                            <h3>Super Smash Prototype</h3>
+                            <p>Nintendo GameCube • 1.2 GB</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Config View -->
+            <section class="view-section" id="view-config">
+                <div class="section-header">
+                    <h2>General Configuration</h2>
+                </div>
+                <div class="settings-panel">
+                    <div class="setting-group">
+                        <h3>Core Settings</h3>
+                        <div class="setting-item">
+                            <label>Enable Dual Core (speedup)</label>
+                            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                        </div>
+                        <div class="setting-item">
+                            <label>Enable Cheats</label>
+                            <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                        </div>
+                        <div class="setting-item">
+                            <label>CPU Clock Override</label>
+                            <input type="range" min="10" max="400" value="100" class="styled-range">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Graphics View -->
+            <section class="view-section" id="view-graphics">
+                <div class="section-header">
+                    <h2>Graphics Settings</h2>
+                </div>
+                <div class="settings-panel">
+                    <div class="setting-group">
+                        <h3>Enhancements</h3>
+                        <div class="setting-item">
+                            <label>Internal Resolution</label>
+                            <select class="styled-select">
+                                <option>Native (640x528)</option>
+                                <option>2x Native (720p)</option>
+                                <option selected>3x Native (1080p)</option>
+                                <option>4x Native (1440p)</option>
+                                <option>6x Native (4K)</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Anti-Aliasing (MSAA)</label>
+                            <select class="styled-select">
+                                <option>None</option>
+                                <option selected>2x MSAA</option>
+                                <option>4x MSAA</option>
+                                <option>8x MSAA</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Widescreen Hack</label>
+                            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controllers View -->
+            <section class="view-section" id="view-controllers">
+                <div class="section-header">
+                    <h2>Controller Mapping</h2>
+                </div>
+                <div class="settings-panel">
+                    <div class="setting-group">
+                        <h3>Port 1</h3>
+                        <div class="setting-item">
+                            <label>Device</label>
+                            <select class="styled-select">
+                                <option>None</option>
+                                <option selected>Standard Controller (XInput)</option>
+                                <option>GameCube Adapter for Wii U</option>
+                                <option>Keyboard / Mouse</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn-primary">Configure Mapping...</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Emulation Canvas Overlay (Hidden initially) -->
+            <section class="emulation-overlay" id="emulation-overlay">
+                <div class="emulation-header">
+                    <div class="emu-title">
+                        <button class="back-btn" onclick="exitGame()">←</button>
+                        <h2 id="running-game-title">Running Game...</h2>
+                    </div>
+                    <div class="emu-stats">
+                        <span class="fps-counter">60 FPS</span>
+                        <span class="resolution">1080p (Native x3)</span>
+                    </div>
+                </div>
+                <div class="canvas-container" id="emu-canvas-container">
+                    <!-- Three.js Canvas will be injected here -->
+                    <div class="boot-sequence" id="boot-sequence">
+                        <img src="assets/logo.png" alt="Boot Logo">
+                        <div class="loading-bar">
+                            <div class="loading-fill"></div>
+                        </div>
+                        <p>Initializing C# Flipper GPU...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
